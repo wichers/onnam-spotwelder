@@ -1,0 +1,21 @@
+# Toshiba TIDE build output
+firmware/Debug/
+firmware/debug/
+firmware/*.plg
+firmware/*.top
+firmware/*.tpa
+firmware/*.twa
+*.rel
+*.abs
+*.map
+*.lst
+*.cal
+tempmake.mak
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+Thumbs.db
+.DS_Store

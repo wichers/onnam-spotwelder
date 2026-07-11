@@ -1,0 +1,48 @@
+/*****************************************************************
+;*       Linker Command File for TMP89FM42UG
+;*               TLCS-870/C1 Series, 64K Model
+;*---------------------------------------------------------------*
+;*  Flash (32KB):  0x8000-0xFFFF
+;*  RAM (2KB):     0x0040-0x083F
+;*  Stack:         0x083F
+;*  Vectors:       0xFFC8-0xFFFF
+;*****************************************************************/
+
+memory
+{
+    SFR1         : org=0x0000 , len=0x0040
+    data.s       : org=0x0040 , len=0x00C0
+    data.m       : org=0x0040 , len=0x0800
+    SFR3         : org=0x0E40 , len=0x00C0
+    SFR2         : org=0x0F00 , len=0x0100
+    /* code ends at 0xDFFF: sector 0xE000-0xEFFF is reserved for the
+       persistent parameter store (persist.c) — keep code out of it   */
+    code.m       : org=0x8000 , len=0x6000
+    CALLV_VECT   : org=0xFFA0 , len=0x0020
+    INT_VECT1    : org=0xFFC8 , len=0x0038
+}
+
+sections
+{
+    tiny_area    org=0x0040 : {*(t_area)}
+    tiny_data    org=0x8000
+                 addr=org(tiny_area)+sizeof(tiny_area) : {*(t_data)}
+    near_area    org=addr(tiny_data)+sizeof(tiny_data) : {*(n_area)}
+    near_data    org=org(tiny_data)+sizeof(tiny_data)
+                 addr=org(near_area)+sizeof(near_area) : {*(n_data)}
+    callv_table  org=0xFFA0 : {*(v_const)}
+    int_table1   org=0xFFC8 : {*(_BaseIntTbl)}
+}
+
+    __RAM_Top    = 0x40;
+    __RAM_End    = 0x83F;
+    __BaseSP     = 0x83F;
+
+    __TDataAddr  = addr(tiny_data);
+    __TDataOrg   = org(tiny_data);
+    __TDataSize  = sizeof(tiny_data);
+    __NDataAddr  = addr(near_data);
+    __NDataOrg   = org(near_data);
+    __NDataSize  = sizeof(near_data);
+
+/*-eof-*/

@@ -1,0 +1,141 @@
+###############################################
+##
+## TLCS-870/C1 Project file
+##
+
+[PROJECT]
+Name=TMP89FM42
+Output=spotwelder.abs
+Folder=Source Files;Header Files;Resource Files
+CurrentTarget=Debug
+Target=Debug;Release;
+CPUFAMILY=TLCS-870/C1
+CPU=TLCS-870/C1
+CPUxx=870C
+LCF=
+TARGET_CPU=TARGET_HOME
+
+[Source Files]
+FILTER=c;asm;cpp;cxx;cc;src;cl;mac;app;eas
+SourceCount=9
+Source0=src\display.c
+Source1=src\input.c
+Source2=src\main.c
+Source3=src\menu.c
+Source4=src\persist.c
+Source5=src\StartUp.C
+Source6=src\test.c
+Source7=src\timer.c
+Source8=src\welder.c
+
+[Header Files]
+FILTER=h;inc
+SourceCount=10
+Source0=inc\welder.h
+Source1=inc\spotwelder.h
+Source2=inc\timer.h
+Source3=inc\test.h
+Source4=inc\persist.h
+Source5=inc\menu.h
+Source6=inc\io89FM42.h
+Source7=inc\input.h
+Source8=inc\display.h
+Source9=inc\cmn_type.h
+
+[Resource Files]
+FILTER=
+SourceCount=1
+Source0=link\spotwelder.lcf
+
+[PROJECT!MACRO!Debug]
+DefaultTEMP=.\debug
+DefaultOUTPUT=.\debug
+DefaultDEBUG=.\TMP89FM42\debug\spotwelder.abs
+DefaultWORK=C:\Users\user\AppData\Local\Temp
+
+TEMP=.\debug
+OUTPUT=.\debug
+DEBUG=.\TMP89FM42\debug\spotwelder.abs
+WORK=C:\Users\user\AppData\Local\Temp
+
+TARGET=Debug\spotwelder.abs
+TARGET_NAME=spotwelder.abs
+
+DefaultProjectDEBUGINFO=1
+ProjectDEBUGINFO=1
+
+DefaultCompile=-w1 -O3 -g -A -l -XS -Nc1
+DefaultLink=-o.\debug\spotwelder.abs -la -w1 -ga -Nc1 c89ms.lib
+DefaultConvert= -Fh16
+ProjectConvert=-Fh16 
+ProjectCompile=-w1 -O3 -g -A -l -I .\inc -XS -Nc1
+ProjectLink=-o.\debug\spotwelder.abs -la -w1 -ga -Nc1 c89ms.lib
+BlankCompileOption=0
+ProjectBeforeLinkCommandCount=0
+ProjectAfterBuildCommandCount=0
+ProjectBeforeBuildCommandCount=0
+
+[PROJECT!MACRO!Release]
+DefaultTEMP=.\release
+DefaultOUTPUT=.\release
+DefaultDEBUG=.\TMP89FM42\release\spotwelder.abs
+DefaultWORK=C:\Users\user\AppData\Local\Temp
+
+TEMP=.\release
+OUTPUT=.\release
+DEBUG=.\TMP89FM42\release\spotwelder.abs
+WORK=C:\Users\user\AppData\Local\Temp
+
+TARGET=.\release\spotwelder.abs
+TARGET_NAME=spotwelder.abs
+
+DefaultCompile=-w1 -O3 -g -A -l -XS -Nc1
+DefaultLink=-o.\release\spotwelder.abs -la -w1 -ga -Nc1 c89ms.lib
+DefaultConvert= -Fh16
+ProjectConvert=-Fh16 
+ProjectCompile=-w1 -O3 -g -A -l -I .\inc -XS -Nc1
+ProjectLink=-o.\release\spotwelder.abs -la -w1 -ga -Nc1 c89ms.lib
+BlankCompileOption=0
+ProjectDEBUGINFO=1
+[Debug!src\display.c]
+[Debug!src\input.c]
+[Debug!src\main.c]
+[Debug!src\menu.c]
+[Debug!src\persist.c]
+[Debug!src\StartUp.C]
+[Debug!src\test.c]
+[Debug!src\timer.c]
+[Debug!src\welder.c]
+[Debug!inc\welder.h]
+[Debug!inc\spotwelder.h]
+[Debug!inc\timer.h]
+[Debug!inc\test.h]
+[Debug!inc\persist.h]
+[Debug!inc\menu.h]
+[Debug!inc\io89FM42.h]
+[Debug!inc\input.h]
+[Debug!inc\display.h]
+[Debug!inc\cmn_type.h]
+[Debug!link\spotwelder.lcf]
+NoLCF=0
+[Release!link\spotwelder.lcf]
+NoLCF=0
+[Release!src\display.c]
+[Release!src\input.c]
+[Release!src\main.c]
+[Release!src\menu.c]
+[Release!src\persist.c]
+[Release!src\StartUp.C]
+[Release!src\test.c]
+[Release!src\timer.c]
+[Release!src\welder.c]
+[Release!inc\welder.h]
+[Release!inc\spotwelder.h]
+[Release!inc\timer.h]
+[Release!inc\test.h]
+[Release!inc\persist.h]
+[Release!inc\menu.h]
+[Release!inc\io89FM42.h]
+[Release!inc\input.h]
+[Release!inc\display.h]
+[Release!inc\cmn_type.h]

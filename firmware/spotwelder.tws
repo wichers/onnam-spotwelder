@@ -1,0 +1,8 @@
+[SIGNATURE]
+VERSION=0000
+TYPE=TIDE_WSP
+[PROJECT]
+spotwelder=.
+[Builder]
+LinkProject0=spotwelder.abs;
+LinkProject=1
