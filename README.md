@@ -21,12 +21,17 @@ The control board already has everything a spot welder controller needs:
 - **Door switch** — a hardware safety interlock in the AC path: the relay
   can only conduct while the switch is physically closed
 - **4-digit 7-segment display** with colon
-- **Rotary encoder + push buttons** for the settings menu
 - **Piezo speaker** for feedback
 - **Relays** and their driver circuitry, including a hardware arming chain
   that drops the weld relay if the MCU stops actively driving it
 - **A perfectly usable MCU** — Toshiba TMP89FM42 (TLCS-870/C1, 8-bit,
   32 KB flash, 2 KB RAM)
+
+The one hardware modification: the microwave's original button/membrane
+panel is replaced with a **rotary encoder with push button** (plus a
+trigger button), wired to the same MCU inputs — see
+[docs/pinout.md](docs/pinout.md#control--input-pins). That's what the
+firmware's settings menu is built around.
 
 ## Compatible boards
 

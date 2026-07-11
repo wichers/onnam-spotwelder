@@ -32,12 +32,19 @@ live firmware testing.
 | **P12** | Relay arm / protection | Output | Charge-pump drive; see [Relay Arming Circuit](#relay-arming-circuit) |
 | **P13** | Weld relay (big) | Output | HIGH = coil ON. Only conducts while P12 chain is armed |
 | **P25** | Auxiliary relay (small) | Output | HIGH = coil ON. Push-pull (clear P2OUTCR bit 5) |
-| **P42** | Trigger button | Input, pull-up | Active LOW. Firmware uses hold-to-fire |
-| **P43** | Rotary encoder S2 | Input, pull-up | Quadrature; 4 edges per detent |
-| **P44** | Rotary encoder S1 | Input, pull-up | |
-| **P45** | Encoder push button | Input, pull-up | Active LOW; short/long press |
+| **P42** | Trigger button * | Input, pull-up | Active LOW. Firmware uses hold-to-fire |
+| **P43** | Rotary encoder S2 * | Input, pull-up | Quadrature; 4 edges per detent |
+| **P44** | Rotary encoder S1 * | Input, pull-up | |
+| **P45** | Encoder push button * | Input, pull-up | Active LOW; short/long press |
 | **P74** | Piezo speaker | Output | Software toggle (~500 Hz) for beeps |
 | **P20/P21** | TXD0/RXD0 | Serial | Programming interface (Serial PROM mode) |
+
+\* **Hardware modification** — these pins originally connect to the
+microwave's button/membrane panel. For the spot welder, that panel is
+removed and replaced with a **rotary encoder with push button** (S1/S2/KEY
+on P44/P43/P45) plus a separate trigger button on P42, wired directly to the
+button-panel connections. The MCU's internal pull-ups are used, so the
+encoder and buttons just switch to GND.
 
 ## Zero-Cross Detection
 
